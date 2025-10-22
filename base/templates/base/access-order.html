@@ -1,0 +1,44 @@
+{% extends 'main.html' %}
+{% block content %}
+<main class="admin-main">
+  <div class="admin-container">
+    <div class="admin-main-content" style="width:100%;max-width:700px;margin:2rem auto;">
+      {% if page %}
+      <section class="order-card" style="margin-bottom:2rem;">
+        <h2 style="color:var(--accent-green);margin-bottom:1.2rem;">Order Details</h2>
+        <p>Service: {{ order.service }}</p>
+        <p>User: {{ order.user.name }}</p>
+        <!-- -------------- -->
+        <form action="" method="post" style="display:flex;flex-direction:column;gap:1.1rem;" class="booking-form">
+          {% csrf_token %}
+          {% for field in form %}
+          <label>{{field.label}}
+            {{field}}
+          </label>
+          {% endfor %}
+          <button type="submit" class="add-service-btn" style="margin-top:1.2rem;">Save Changes</button>
+        </form>
+      </section>
+      {% else %}
+      <section class="order-card" style="margin-bottom:2rem;">
+        <h2 style="color:var(--accent-green);margin-bottom:1.2rem;">Order Details</h2>
+        <p><strong>Order: #{{ order.id }}</strong></p>
+        <p>Service: {{ order.service }}</p>
+        <p>User: {{ order.user.name }}</p>
+        <!-- -------------- -->
+        <form action="" method="post" style="display:flex;flex-direction:column;gap:1.1rem;" class="booking-form">
+          {% csrf_token %}
+          {% for field in form %}
+          <label>{{field.label}}
+            {{field}}
+          </label>
+          {% endfor %}
+          <button type="submit" class="add-service-btn" style="margin-top:1.2rem;">Save Changes</button>
+        </form>
+      </section>
+      {% endif %}
+      <a href="{% url 'admin' %}" class="add-service-btn" style="background:var(--accent-green);color:var(--background);">&larr; Back to Orders</a>
+    </div>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,34 @@
+<aside class="admin-sidebar">
+    <section class="services-filter-section">
+        <div class="services-header-row">
+            <h4>Services</h4>
+            <a href="{% url 'add-service' %}" class="add-service-btn">+ Add</a>
+        </div>
+        <ul class="service-list">
+            <li><a href="{% url 'admin' %}" class="service-link" aria-label="All Orders"><i class="fas fa-list"></i> All</a></li>
+            {% for service in services %}
+            <li><a href="{% url 'admin' %}?q={{service.service}}" class="service-link {% if request.GET.q == service.service %}active{% endif %}" aria-label="{{service.service}}"><i class="fas fa-cog"></i> {{service.service}}</a></li>
+            {% endfor %}
+            <li><a href="{% url 'admin' %}?date_filter={{ today|date:'Y-m-d' }}" class="service-link" aria-label="Today Orders"><i class="fas fa-calendar-day"></i> Today Orders</a></li>
+        </ul>
+    </section>
+
+    <section class="today-orders-section">
+        <h4>Today Orders</h4>
+        <div class="today-orders-list">
+            {% for order in today_orders %}
+            <div class="today-order-item">
+                <div style="font-size:1.05rem;font-weight:600;">Order #{{order.id}}</div>
+                <div style="color:var(--accent-green);font-size:0.98rem;">{{order.service}}</div>
+                <div style="color:var(--text-muted);font-size:0.95rem;">{{order.user.name}}</div>
+                <div style="color:var(--text-muted);font-size:0.95rem;">{{order.due_date|date:'j/n/y'}}</div>
+                <div style="margin-top:0.5rem;">
+                <a href="https://wa.me/{{order.user.phone}}" target="_blank" style="color:var(--accent-green);text-decoration:none;">📱 WhatsApp</a>
+                </div>
+            </div>
+            {% empty %}
+            <div style="color:var(--text-muted);padding:1rem;text-align:center;">No orders for today.</div>
+            {% endfor %}
+        </div>
+    </section>
+</aside>

@@ -1,0 +1,30 @@
+{% extends 'main.html' %}
+{% block content %}
+
+  <main class="profile-main">
+    <section class="user-info">
+      <div class="profile-header">
+        <h2>Edit Profile</h2>
+        <a href="{% url 'profile' %}" class="back-btn">
+          <i class="fas fa-arrow-left"></i> Back to Profile
+        </a>
+      </div>
+      
+      <form class="edit-profile-form" method="post" action="">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+          {{field}}
+          <!-- <label for="{{field.label}}">{{field.label}}</label>
+          <input type="text" id="name" name="name" value="{{user.name}}" required> -->
+        </div>
+        {% endfor %}
+        <div class="form-actions">
+          <button type="submit" class="save-btn">Save Changes</button>
+          <button type="button" class="cancel-btn" href="{% url 'profile' %}">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  
+{% endblock %} 

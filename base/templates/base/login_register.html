@@ -1,0 +1,46 @@
+{% extends 'main.html' %}
+{% block content %}
+  <main>
+    <div class="auth-container">
+      {% if page %}
+      <form class="auth-form login-form" autocomplete="off" method="POST" action="">
+        <h2 class="auth-title auth-title-login">Login</h2>
+        {% csrf_token %}
+        
+        <label>Username
+          <div class="input-icon-group">
+            <input type="text" name="name" placeholder="your name..." required>
+            <span class="input-icon input-icon-green">&#9993;</span>
+          </div>
+        </label>
+        <label>Password
+          <div class="input-icon-group">
+            <input type="password" name="password" required>
+            <span class="input-icon input-icon-green">&#9993;</span>
+          </div>
+        </label>
+        
+        <button type="submit">Login</button>
+        <span>you did not have account yet? <a href="{% url 'signup' %}">signup</a></span>
+        <span>forget your password? <a href="{% url 'reset-password' %}">Reset Password</a></span>
+      </form>
+      <!-- --------------------------------------------------------------- -->
+      {% else %}
+      <form class="auth-form signup-form" method="POST" autocomplete="off" action="">
+        <h2 class="auth-title auth-title-signup">Sign Up</h2>
+        {% csrf_token %}
+        {% for field in form %}
+        <label>{{field.label}}
+          <div class="input-icon-group">
+            {{field}}
+          </div>
+        </label>
+        {% endfor %}
+        <button type="submit">Sign Up</button>
+        <span>you have account already? <a href="{% url 'user-login' %}">login</a></span>
+      </form>
+      {% endif %}
+    </div>
+  </main>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'main.html' %}
+{% block content %}
+  <header class="hero">
+    <h1>Welcome to Car Services</h1>
+    <p>Choose your car brand and book top-notch services!</p>
+  </header>
+  <!-- --------------------------------------------------------------- -->
+  <main>
+    <section class="brands-section">
+      <h2>Our Brand Services</h2>
+      <div class="services-vertical">
+        <div class="service-card">
+          <img src="https://via.placeholder.com/120x80?text=Service+1" alt="Service 1" class="service-img">
+          <div class="service-info">
+            <h3>Oil Change</h3>
+            <p>Keep your engine running smoothly with our professional oil change service.</p>
+            <button class="book-btn">Book Now</button>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://via.placeholder.com/120x80?text=Service+2" alt="Service 2" class="service-img">
+          <div class="service-info">
+            <h3>Tire Replacement</h3>
+            <p>Ensure safety and performance with our quick tire replacement.</p>
+            <button class="book-btn">Book Now</button>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://via.placeholder.com/120x80?text=Service+3" alt="Service 3" class="service-img">
+          <div class="service-info">
+            <h3>Battery Check</h3>
+            <p>Get your battery checked and replaced for reliable starts every time.</p>
+            <button class="book-btn">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

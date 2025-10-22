@@ -1,0 +1,41 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block content %}
+  <main class="profile-main">
+    <a href="{% url 'profile' %}" class="add-service-btn" style="margin-bottom:1rem;display:inline-block;background:var(--accent-green);color:var(--background);">&larr; Go Back</a>
+    <section class="user-info">
+      <h2>My Cars</h2>
+      <a href="{% url 'add-car' %}" class="add-service-btn" style="margin-bottom:1.5rem;display:inline-block;">+ Add New Car</a>
+      <div class="orders-grid">
+        <!-- Example car cards, replace with dynamic data as needed -->
+        
+        {% for car in cars %}
+        <div class="order-card">
+          <div>
+            {% if car.image and car.image.url %}
+              <img src="{{car.image.url}}" alt="{{car.brand}} {{car.model}}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px;">
+            {% else %}
+              <img src="{% static 'images/autocar.png' %}" alt="Default Car Image" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px;">
+            {% endif %}
+                      </div>
+            <p><strong>{{car.brand}}</strong></p>
+            <p>Brand: {{car.brand}}</p>
+            <p>Model: {{car.model}}</p>
+            <p>plate_num: {{car.plate_number}}</p>
+            <p>Year: {{car.year}}</p>
+            <div class="car-actions">
+                <a href="{% url 'edit-car' car.id %}" class="action-btn edit-btn" title="Edit Car">
+                    <i class="fas fa-edit"></i>
+                    <span class="btn-text">Edit</span>
+                </a>
+                <a href="{% url 'delete-car' car.id %}" class="action-btn delete-btn" title="Delete Car">
+                    <i class="fas fa-trash-alt"></i>
+                    <span class="btn-text">Delete</span>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+{% endblock %}

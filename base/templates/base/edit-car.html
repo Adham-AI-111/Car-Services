@@ -1,0 +1,44 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block content %}
+
+<main class="profile-main">
+    <section class="user-info">
+    <div class="profile-header">
+        <h2>Edit Car</h2>
+        <a href="{% url 'profile' %}" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Profile
+        </a>
+    </div>
+    
+    <form class="edit-profile-form" method="post" action="" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <!-- Show current image -->
+        <div class="form-group">
+            <label>Current Image:</label>
+            {% if car.image %}
+                <img src="{{car.image.url}}" alt="Current car image" style="width: 200px; height: 150px; object-fit: cover; border-radius: 8px; margin: 10px 0;">
+            {% else %}
+                <img src="{% static 'images/autocar.png' %}" alt="Default car image" style="width: 200px; height: 150px; object-fit: cover; border-radius: 8px; margin: 10px 0;">
+            {% endif %}
+        </div>
+        
+        {% for field in form %}
+        <div class="form-group">
+            <label for="{{field.id_for_label}}">{{field.label}}</label>
+            {{field}}
+            {% if field.help_text %}
+                <small class="help-text">{{field.help_text}}</small>
+            {% endif %}
+        </div>
+        {% endfor %}
+        <div class="form-actions">
+        <button type="submit" class="save-btn">Save Changes</button>
+        <button type="button" class="cancel-btn" href="{% url 'profile' %}">Cancel</button>
+        </div>
+    </form>
+    </section>
+</main>
+
+{% endblock %} 

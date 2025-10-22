@@ -1,0 +1,27 @@
+{% extends 'main.html' %}
+{% block content %}
+<main class="admin-main">
+  <div class="admin-container">
+    <div class="admin-main-content" style="width:100%;max-width:700px;margin:2rem auto;">
+      <section class="order-card" style="margin-bottom:2rem;">
+        <h2 style="color:var(--accent-green);margin-bottom:1.2rem;">Order Details</h2>
+
+        <p><strong>Order #1</strong></p>
+        <p>Service: Oil Change</p>
+        <p>Status: Pending</p>
+        <p>User: John Doe</p>
+        <p>Mobile: <a href="https://wa.me/1234567890" target="_blank">1234567890 (WhatsApp)</a></p>
+        <p>Date: 2024-06-01</p>
+        <p>Car: Toyota Camry 2020</p>
+        <p>Address: 123 Main St, City, Country</p>
+        <p>Notes: Please call before arrival.</p>
+        <div style="margin-top:1.5rem;">
+          <a href="delete.html" class="add-service-btn">DELETE ORDER</a>
+        </div>
+        
+      </section>
+      <a href="admin.html" class="add-service-btn" style="background:var(--accent-green);color:var(--background);">&larr; Back to Orders</a>
+    </div>
+  </div>
+</main>
+{% endblock %} 

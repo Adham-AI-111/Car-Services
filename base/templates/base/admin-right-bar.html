@@ -1,0 +1,16 @@
+<h4 style="color:var(--accent-green);margin-bottom:1.5rem;font-size:1.1rem;font-weight:700;">Orders Without Status</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1.2rem;">
+        {% for order in orders %}
+            {% if not order.status or order.status == '' %}
+            <li style="background:var(--background);border-radius:10px;padding:1rem 0.7rem;box-shadow:0 2px 8px rgba(24,28,31,0.08);color:var(--text-main);">
+            <div style="font-size:1.05rem;font-weight:600;">Order #{{order.id}}</div>
+            <div style="color:var(--accent-green);font-size:0.98rem;">User: {{order.user.name}}</div>
+            <div style="color:var(--text-muted);font-size:0.95rem;">Created: {{order.created|date:'j/n/y'}}</div>
+            </li>
+            {% endif %}
+        {% empty %}
+        <li style="background:var(--background);border-radius:10px;padding:1rem 0.7rem;box-shadow:0 2px 8px rgba(24,28,31,0.08);color:var(--text-main);">
+            <div style="color:var(--text-muted);font-size:0.95rem;">No orders without status</div>
+        </li>
+        {% endfor %}
+        </ul>

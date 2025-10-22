@@ -1,0 +1,89 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<div class="admin-grid-container">
+  <!-- -------- LEFT -------- -->
+  <div class="admin-left-col">
+    <div class="card">
+      {% include 'base/admin-left-bar.html' %}
+    </div>
+  </div>
+  <!-- --------- MIDDLE -------- -->
+  <div class="admin-main-content">
+    <section class="filter-bar card" style="margin-bottom:1.5rem;">
+      <div class="orders-header-row">
+        <h2>Orders Management</h2>
+        <span class="orders-count">{{orders.count}} orders</span>
+      </div>
+      <form class="orders-filter-bar" method="get">
+        <span class="input-icon-group">
+          <i class="fas fa-calendar input-icon input-icon-green"></i>
+          <input type="date" name="date_filter" placeholder="Select date" value="{{request.GET.date_filter}}" class="filter-input-modern" aria-label="Filter by date">
+        </span>
+        <span class="input-icon-group">
+          <i class="fas fa-tasks input-icon input-icon-green"></i>
+          <select name="status_filter" class="filter-input-modern" aria-label="Filter by status">
+            <option value="">All</option>
+            <option value="pending" {% if request.GET.status_filter == 'pending' %}selected{% endif %}>Pending</option>
+            <option value="in-progress" {% if request.GET.status_filter == 'in-progress' %}selected{% endif %}>In Progress</option>
+            <option value="done" {% if request.GET.status_filter == 'done' %}selected{% endif %}>Done</option>
+          </select>
+        </span>
+        <span class="input-icon-group">
+          <i class="fas fa-search input-icon input-icon-green"></i>
+          <input type="text" name="q" placeholder="Search user..." class="filter-input-modern" aria-label="Search by user">
+        </span>
+        <button type="submit" class="filter-btn-modern"><i class="fas fa-filter"></i> Filter</button>
+        <a href="{% url 'admin' %}" class="reset-btn-modern">Reset</a>
+      </form>
+    </section>
+    <section class="orders-section card">
+      <div class="orders-header">
+        <h3>All Orders</h3>
+        <form method="get" class="sort-form" style="display: flex; gap: 0.5rem; align-items: center;">
+          <!-- Preserve existing filters as hidden fields -->
+          <input type="hidden" name="q" value="{{ request.GET.q }}">
+          <input type="hidden" name="date_filter" value="{{ request.GET.date_filter }}">
+          <input type="hidden" name="status_filter" value="{{ request.GET.status_filter }}">
+
+          <label for="sort_by">Sort by:</label>
+          <select name="sort_by" id="sort_by" class="filter-input-modern">
+            <option value="due_date" {% if current_sort == 'due_date' %}selected{% endif %}>Due Date</option>
+            <option value="status" {% if current_sort == 'status' %}selected{% endif %}>Status</option>
+            <option value="user__name" {% if current_sort == 'user__name' %}selected{% endif %}>Customer Name</option>
+          </select>
+
+          <select name="sort_dir" id="sort_dir" class="filter-input-modern">
+            <option value="asc" {% if current_dir == 'asc' %}selected{% endif %}>Ascending</option>
+            <option value="desc" {% if current_dir == 'desc' %}selected{% endif %}>Descending</option>
+          </select>
+
+          <button type="submit" class="filter-btn-modern"><i class="fas fa-sort"></i> Sort</button>
+        </form>
+      </div>
+      <span style="color:var(--text-muted);padding:2rem;">{{orders.count}} orders found</span>
+      <div class="orders-grid">
+        {% for order in orders %}
+          <div class="order-card card">
+            <p><strong><a href="{% url 'edit-order' order.id %}" class="order-link" aria-label="View order #{{order.id}}">Order: #{{order.id}}</a></strong></p>
+            <p><span style="font-weight:600;">Service:</span> {{order.service}}</p>
+            <p><span style="font-weight:600;">User:</span> {{order.user.name}}</p>
+            <p><span style="font-weight:600;">Status:</span> {{order.status|title}}</p>
+            <p><span style="font-weight:600;">Mobile:</span> <a href="https://wa.me/{{order.user.phone}}" target="_blank" aria-label="WhatsApp {{order.user.phone}}"><i class="fab fa-whatsapp"></i> {{order.user.phone}}</a></p>
+            <p><span style="font-weight:600;">Date:</span> {{order.due_date|date:'j/n/y'}}</p>
+            <div>
+              <a href="{% url 'delete-order' order.id %}" class="delete-btn">DELETE</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+// The old sortBy function and sort dropdown logic are removed as the form now handles sorting.
+// The sort_by and sort_dir values are now directly submitted via the form.
+</script>
+  
+{% endblock %}

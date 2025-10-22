@@ -1,0 +1,114 @@
+<nav class="navbar">
+    <div class="logo">Car Services</div>
+    <button class="hamburger" aria-label="Toggle navigation">&#9776;</button>
+    <ul class="nav-links">
+    <li><a href="{% url 'home' %}">Home</a></li>
+    <li><a href="{% url 'profile' %}">Profile</a></li>
+    <li><a href="{% url 'add-order' %}">Book Service</a></li>
+    {% if request.user.is_staff %}
+    <li><a href="{% url 'admin' %}">Admin</a></li>
+    {% endif %}
+    {% if user.is_authenticated %}
+    <li><a href="{% url 'user-logout' %}">logout</a></li>
+    {% else %}
+    <li><a href="{% url 'user-login' %}">Login</a></li>
+    {% endif %}
+    <li><a href="https://wa.me/1234567890" target="_blank">WhatsApp</a></li>
+    </ul>
+</nav>
+
+<!-- Flash Messages Container -->
+<div id="flash-messages" class="flash-messages-container">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="flash-message flash-{{ message.tags }}" data-message-id="{{ forloop.counter }}">
+                <div class="flash-content">
+                    <span class="flash-icon">
+                        {% if message.tags == 'success' %}
+                            <i class="fas fa-check-circle"></i>
+                        {% elif message.tags == 'error' %}
+                            <i class="fas fa-exclamation-circle"></i>
+                        {% elif message.tags == 'warning' %}
+                            <i class="fas fa-exclamation-triangle"></i>
+                        {% elif message.tags == 'info' %}
+                            <i class="fas fa-info-circle"></i>
+                        {% else %}
+                            <i class="fas fa-bell"></i>
+                        {% endif %}
+                    </span>
+                    <span class="flash-text">{{ message }}</span>
+                </div>
+                <button class="flash-close" onclick="closeFlashMessage(this)">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<script>
+    // Flash Messages JavaScript for side messages
+    function closeFlashMessage(button) {
+        const message = button.closest('.flash-message');
+        message.classList.add('auto-hide');
+        setTimeout(() => {
+            message.remove();
+        }, 300);
+    }
+
+    // Auto-hide flash messages after 5 seconds
+    document.addEventListener('DOMContentLoaded', function() {
+        const flashMessages = document.querySelectorAll('.flash-message');
+        flashMessages.forEach(message => {
+            // Auto-hide after 5 seconds (except for error messages)
+            if (!message.classList.contains('flash-error')) {
+                setTimeout(() => {
+                    if (message.parentNode) {
+                        message.classList.add('auto-hide');
+                        setTimeout(() => {
+                            if (message.parentNode) {
+                                message.remove();
+                            }
+                        }, 300);
+                    }
+                }, 5000);
+            }
+        });
+    });
+
+    // Function to show custom flash messages (for future use)
+    function showFlashMessage(message, type = 'info') {
+        const container = document.getElementById('flash-messages');
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `flash-message flash-${type}`;
+        messageDiv.innerHTML = `
+            <div class="flash-content">
+                <span class="flash-icon">
+                    ${type === 'success' ? '<i class="fas fa-check-circle"></i>' :
+                      type === 'error' ? '<i class="fas fa-exclamation-circle"></i>' :
+                      type === 'warning' ? '<i class="fas fa-exclamation-triangle"></i>' :
+                      '<i class="fas fa-info-circle"></i>'}
+                </span>
+                <span class="flash-text">${message}</span>
+            </div>
+            <button class="flash-close" onclick="closeFlashMessage(this)">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+        container.appendChild(messageDiv);
+        
+        // Auto-hide after 5 seconds (except for error messages)
+        if (type !== 'error') {
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.classList.add('auto-hide');
+                    setTimeout(() => {
+                        if (messageDiv.parentNode) {
+                            messageDiv.remove();
+                        }
+                    }, 300);
+                }
+            }, 5000);
+        }
+    }
+</script>

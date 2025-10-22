@@ -1,0 +1,18 @@
+{% extends 'main.html' %}
+{% block content %}
+  <main class="profile-main">
+    <a href="{% url 'cars' %}" class="add-service-btn" style="margin-bottom:1rem;display:inline-block;background:var(--accent-green);color:var(--background);">&larr; Go Back</a>
+    <section class="user-info">
+      <h2>Add New Car</h2>
+      <form action="" method="post" enctype="multipart/form-data" class="booking-form" style="max-width:400px;">
+        {% csrf_token %}
+        {% for field in form %}
+        <label>{{field.label}}
+          {{field}}
+        </label>
+        {% endfor %}
+        <button type="submit">Add Car</button>
+      </form>
+    </section>
+  </main>
+{% endblock %}

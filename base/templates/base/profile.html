@@ -1,0 +1,53 @@
+{% extends 'main.html' %}
+{% block content %}
+
+  <main class="profile-main">
+    <section class="user-info">
+      <div class="profile-header">
+        <h2>User Profile</h2>
+        <a href="{% url 'edit-profile' %}" class="settings-icon" title="Edit Profile">
+          <i class="fas fa-cog"></i>
+        </a>
+      </div>
+      <div class="user-details modern-profile-card">
+        <div class="profile-avatar">
+          <i class="fas fa-user-circle"></i>
+        </div>
+        <div class="profile-info">
+          <p><strong>Name:</strong> {{user.name}}</p>
+          <p><strong>Email:</strong> {{user.email}}</p>
+          <p><strong>Mobile:</strong> <a href="https://wa.me/1234567890" target="_blank">{{user.phone}}</a></p>
+          <p><a href="{% url 'cars' %}" class="add-service-btn">View My Cars</a></p>
+        </div>
+
+        <!-- Start Filter -->
+        <form class="filter-form" method="get" action="{% url 'profile' %}">
+          <div class="filter-row">
+            <input type="date" name="q" placeholder="Select date" value="{{ request.GET.q }}" class="filter-input-modern">
+            <button type="submit" class="filter-btn-modern">Filter</button>
+            <a href="{% url 'profile' %}" class="reset-btn-modern">Set Default</a>
+          </div>
+        </form>
+        <!-- END -->
+
+      </div>
+    </section>
+    <section class="orders-section">
+      <h3>Your Orders</h3>
+      <p>{{orders.count}} orders</p>
+      <div class="orders-grid">
+        {% for order in orders %}
+        <a href="{% url 'user-edit-order' order.id %}">
+        <div class="order-card">
+          <p><strong>order: {{order.service}}</strong></p>
+          <p>created_date: {{order.created|date:'j/n/y'}}</p>
+          <p>due_date: {{order.due_date|date:'j/n/y'}}</p>
+          <p>{{order.status}}</p>
+        </div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  
+{% endblock %}

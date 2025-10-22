@@ -1,0 +1,42 @@
+{% extends 'main.html' %}
+{% block content %}
+
+  <main class="booking-main">
+    <section class="booking-section">
+      <h2>Book a Service</h2>
+      <form class="booking-form booking-form-two-column" action="" method="post">
+        {% csrf_token %}
+        {# Show non-field errors #}
+        <!--! form error messages nuiversal error that belongs to form -->
+        {% if form.non_field_errors %}
+          <div class="form-errors">
+            {% for error in form.non_field_errors %}
+              <div class="field-error">{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="form-columns">
+          {% for field in form %}
+          <div class="form-field-wrapper">
+            <label>{{field.label}}
+              {{field}}
+              {# Show field errors #}
+              <!--! ValidationError messages private error that belong to specific field -->
+              {% if field.errors %}
+                <div class="field-error">
+                  {% for error in field.errors %}{{ error }}<br>{% endfor %}
+                </div>
+              {% endif %}
+            </label>
+          </div>
+          {% endfor %}
+        </div>
+        
+        <div class="form-submit-wrapper">
+          <button type="submit">Book Now</button>
+        </div>
+      </form>
+    </section>
+  </main>
+{% endblock %}
